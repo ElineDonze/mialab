@@ -54,6 +54,9 @@ NETWORKS = {
     'unet': (),                  # supervised 3D U-Net, stored at full resolution (scripts/train_unet_features.py)
     'unet_prob': (),             # its 6 softmax probabilities, full resolution
     'unet_single': (),           # hidden layer of ONE U-Net trained on all 20 training subjects (final test only)
+    # experiment C (E12): training goal vs layer resolution (scripts/make_experiment_c_features.py)
+    'unet_single_low': (0, 1, 2),  # the 16 unet_single maps brought to the stride-4 grid of the autoencoder
+    'autoencoder_full': (),        # last hidden decoder layer of the autoencoder (16 ch., full resolution)
     # layer comparison: one layer of the ImageNet ResNet-50 on axial slices instead of layer1 + layer2
     'resnet_imagenet_layer1': (1, 2),
     'resnet_imagenet_layer2': (1, 2),
@@ -220,6 +223,28 @@ class UNetSingle(_DeepFeatures):
     name = 'deep_unet_single'
     network = 'unet_single'
     final_test_only = True  # pipeline.py refuses a cross-validation with this group
+
+
+class UNetSingleLow(_DeepFeatures):
+    """Experiment C (a): the 16 :class:`UNetSingle` maps at the autoencoder's resolution.
+
+    Each map is averaged over a 5 x 5 x 5 box and kept at every 4th voxel (stride 4 in all axes, as the
+    autoencoder bottleneck), then upsampled linearly like the autoencoder. Only the resolution changes, so this
+    tests whether the U-Net features win because of their full resolution. Final test only, as UNetSingle.
+    """
+    name = 'deep_unet_single_low'
+    network = 'unet_single_low'
+    final_test_only = True
+
+
+class AutoEncoderFull(_DeepFeatures):
+    """Experiment C (b): the last hidden decoder layer of the autoencoder (16 channels, full resolution).
+
+    Same autoencoder as :class:`AutoEncoder` (no labels, trained to rebuild the image), but the layer has the
+    resolution of the U-Net features. Tests whether the autoencoder loses only because of its low resolution.
+    """
+    name = 'deep_autoencoder_full'
+    network = 'autoencoder_full'
 
 
 class UNetProb(_DeepFeatures):

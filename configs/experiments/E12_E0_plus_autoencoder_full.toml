@@ -1,0 +1,19 @@
+# Experiment C (b): the baseline plus the last hidden decoder layer of the autoencoder (16 channels, full
+# resolution, as the U-Net features). Only the layer and its resolution differ from E7_E0_plus_autoencoder.
+# Run as a final test, to compare with E9s and E7 on the test set.
+# Needs the stored features: scripts/make_experiment_c_features.py --kind ae_full.
+# Random forest as in E0 (configs/experiments/E0_baseline.toml).
+
+name = "E12_E0_plus_autoencoder_full"
+
+[features]
+coordinates = true
+intensity = true
+gradient_intensity = true
+deep_autoencoder_full = true
+
+[random_forest]
+n_estimators = 100
+max_depth = "none"
+max_features = "sqrt"
+n_jobs = -1  # all cores; does not change the results
