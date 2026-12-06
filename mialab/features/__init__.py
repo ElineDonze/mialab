@@ -127,6 +127,8 @@ GROUPS = {group.name: group for group in [
     deep.ResNetImageNetLayer2,
     deep.ResNetImageNetLayer3,
     deep.ResNetImageNetLayer4,
+    deep.UNetSingleLow,               # experiment C: unet_single at the autoencoder's stride 4 (test only)
+    deep.AutoEncoderFull,             # experiment C: last hidden decoder layer of the autoencoder, full resolution
     offset.OffsetIntensity,           # 64 features (32 random offsets on T1w and T2w)
     offset.OffsetAtlas,               # 40 features (atlas at 8 random offsets), fitted inside each fold
 ]}

@@ -1,0 +1,19 @@
+# Experiment C (a): the baseline plus the 16 E9s U-Net features at the autoencoder's resolution (stride 4,
+# box average, then linear upsampling). Only the resolution differs from E9s_E0_plus_unet_single.
+# Final test only (the U-Net saw the training labels), like E9s.
+# Needs the stored features: scripts/make_experiment_c_features.py --kind unet_low.
+# Random forest as in E0 (configs/experiments/E0_baseline.toml).
+
+name = "E12_E0_plus_unet_single_low"
+
+[features]
+coordinates = true
+intensity = true
+gradient_intensity = true
+deep_unet_single_low = true
+
+[random_forest]
+n_estimators = 100
+max_depth = "none"
+max_features = "sqrt"
+n_jobs = -1  # all cores; does not change the results
